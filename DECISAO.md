@@ -29,6 +29,7 @@ AutoMoc: /home/donnie/biblioteca/gui/janela.hpp:34:1: warning: Class DoisPais in
 ## Respostas
 
 ### 9. O que mudou de lugar?
+Nada precisou mudar de lugar, porque o nucleo ja estava separado desde o primeiro commit ("Adiciona nucleo, terminal e janela Qt"). A regra do limite de 2 emprestimos e a funcao texto_motivo ficam em src/biblioteca.cpp; o terminal (src/main.cpp) e a janela (gui/janela.cpp) apenas chamam o nucleo e mostram o texto, cada um a sua maneira. Por isso a janela nao precisou de um segundo switch.
 
 ### 10. Como se liga e desliga a GUI?
 
