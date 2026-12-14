@@ -32,3 +32,29 @@ make limpa       # apaga a pasta build
 | `Colecao<T>` | Guarda e é dona dos itens | privada, de `std::vector` |
 
 Completam o projeto `Biblioteca` (regras), `Usuario` (quem pega emprestado) e `Janela` (interface Qt).
+
+## Saída de `make roda`
+
+```text
+[1] Livro: Dom Casmurro (Machado de Assis, disponivel)
+[2] Livro: Vidas Secas (Graciliano Ramos, disponivel)
+[3] Revista: Ciencia Hoje (edicao 400)
+[4] Livro: Percy Jackson (Rick Riordan, disponivel)
+[5] Livro: Off Campus (Elle Kennedy, disponivel)
+[6] Livro: Duna (Frank Herbert, disponivel)
+[7] Livro: Vingadores: A Queda (Brian Michael Bendis, disponivel)
+[8] Livro: Doctor Who: Shada (Gareth Roberts, disponivel)
+[9] Livro: Jogos Vorazes (Suzanne Collins, disponivel)
+[10] Livro: It: A Coisa (Stephen King, disponivel)
+[11] Livro: Shadowhunters (Cassandra Clare, disponivel)
+[12] Livro: Entrevista com o Vampiro (Anne Rice, disponivel)
+[13] Livro: Manifesto Comunista (Marx e Engels, disponivel)
+[14] Livro: Heartstopper (Alice Oseman, disponivel)
+[15] Livro: Marvel Guerras Secretas (Jim Shooter, disponivel)
+Feito: Dom Casmurro
+O item ja esta emprestado.
+Este item e so para consulta local.
+Feito: Dom Casmurro
+item inexistente: 99
+vivos=0
+```
