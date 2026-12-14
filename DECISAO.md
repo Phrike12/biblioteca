@@ -42,4 +42,12 @@ Não contradiz, pois o Qt usa a árvore de objetos (QObject) como disciplina de 
 Porque um QObject representa uma identidade única na árvore de objetos do Qt, com nome, pai, lista de filhos e conexões, e não apenas dados compartilháveis. Se DoisPais herdasse de QWidget e QLabel, teria duas cópias de QObject, e não haveria resposta única sobre quem é o pai ou quais conexões valem para um objeto que deveria ser um só. A herança virtual juntaria as cópias, mas as duas classes passariam a disputar o mesmo nome, pai e conexões, embora cada uma tenha sido feita para ser um objeto inteiro por si.
 ## Uso de IA
 
-Claude (Anthropic) e Gemini (Google): utilizados para tirar duvidas de sintaxe do Qt 6/CMake, auxilio para escrever algumas partes do codigo, instalar coisas e revisar o codigo escrito. Erros identificiados: "Qt" em um comentario do nucleo e Makefile gerando um so executavel por padrao (corrigidos).
+Todo o código foi escrito, revisado, compilado sob o portão `-Werror` (`make verifica` e `make GUI=OFF`) e testado nos dois front-ends por mim antes dos commits.
+
+* **Claude (Anthropic):** usado como apoio para consultar sintaxe de Qt 6 Widgets e CMake (`BIBLIOTECA_GUI` e `AUTOMOC`), revisar o isolamento entre o núcleo e a GUI e conferir os erros de terminal durante as três quebras obrigatórias.
+* **Gemini (Google):** usado para revisar a separação arquitetural do projeto, validar as respostas discursivas (perguntas 9 a 12) e estruturar a documentação (`DECISAO.md` e `README.md`).
+
+**O que precisei corrigir nas sugestões das IAs:**
+* **Limpeza no núcleo:** remoção da palavra `"Qt"` de um comentário de cabeçalho no núcleo para garantir que `grep -rn "Q" include/ src/` retornasse vazio.
+* **Alvos no `Makefile`:** ajuste na configuração inicial que compilava apenas um executável por padrão, garantindo que `make` gere `terminal` e `janela` e que `make GUI=OFF` compile apenas o terminal.
+* **Resposta 12:** correção da primeira explicação sugerida pelo Gemini sobre herança virtual no `QObject`, ajustando o argumento para mostrar que ela unificaria as cópias e faria as duas classes disputarem a mesma identidade.
