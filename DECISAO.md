@@ -32,6 +32,7 @@ AutoMoc: /home/donnie/biblioteca/gui/janela.hpp:34:1: warning: Class DoisPais in
 Nada precisou mudar de lugar, porque o nucleo ja estava separado desde o primeiro commit ("Adiciona nucleo, terminal e janela Qt"). A regra do limite de 2 emprestimos e a funcao texto_motivo ficam em src/biblioteca.cpp; o terminal (src/main.cpp) e a janela (gui/janela.cpp) apenas chamam o nucleo e mostram o texto, cada um a sua maneira. Por isso a janela nao precisou de um segundo switch.
 
 ### 10. Como se liga e desliga a GUI?
+A opção se chama BIBLIOTECA_GUI. make (ou make GUI=ON) constrói o terminal e a janela; make GUI=OFF constrói só o terminal, o que equivale a cmake -S . -B build -DBIBLIOTECA_GUI=OFF seguido de cmake --build build. O find_package do Qt, o AUTOMOC e o alvo janela ficam dentro de if(BIBLIOTECA_GUI), então com a opção desligada o Qt não é sequer procurado.
 
 ### 11. new sem delete contradiz a posse?
 
