@@ -34,8 +34,10 @@ AutoMoc: /home/donnie/biblioteca/gui/janela.hpp:34:1: warning: Class DoisPais in
 
 ### 11. new sem delete contradiz a posse?
 
+Não contradiz, pois o Qt usa a árvore de objetos (QObject) como disciplina de posse: ao criar new QPushButton("Emprestar", this), a própria janela assume a posse do botão (e dos demais widgets) e os destrói automaticamente quando sai de escopo ao fim do main, após app.exec() retornar. No meu projeto, a fronteira entre as duas políticas fica na atualização da interface: o núcleo (Biblioteca) detém a posse exclusiva dos livros e revistas via Colecao com std::unique_ptr, enquanto a janela é dona apenas dos widgets e atualizar_lista() copia apenas o texto formatado para o QListWidget, sem transferir posse.
+
 ### 12. Por que o Qt proibe duas bases QObject?
 
 ## Uso de IA
 
-Claude (Anthropic) e Gemini (Google): utilizados de forma pontual apenas para tirar duvidas de sintaxe do Qt 6/CMake e revisar o codigo escrito. Erros identificados durante a revisao: sugestao de sintaxe antiga de connect e mencao a "Qt" em comentario dentro do nucleo (que falharia no grep da separacao), ambos corrigidos manualmente.
+Claude (Anthropic) e Gemini (Google): utilizados para tirar duvidas de sintaxe do Qt 6/CMake, auxilio para escrever algumas partes do codigo, instalar coisas e revisar o codigo escrito. Erros identificiados: "Qt" em um comentario do nucleo e Makefile gerando um so executavel por padrao (corrigidos).
