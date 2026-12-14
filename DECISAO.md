@@ -39,7 +39,7 @@ A opção se chama BIBLIOTECA_GUI. make (ou make GUI=ON) constrói o terminal e 
 Não contradiz, pois o Qt usa a árvore de objetos (QObject) como disciplina de posse: ao criar new QPushButton("Emprestar", this), a própria janela assume a posse do botão (e dos demais widgets) e os destrói automaticamente quando sai de escopo ao fim do main, após app.exec() retornar. No meu projeto, a fronteira entre as duas políticas fica na atualização da interface: o núcleo (Biblioteca) detém a posse exclusiva dos livros e revistas via Colecao com std::unique_ptr, enquanto a janela é dona apenas dos widgets e atualizar_lista() copia apenas o texto formatado para o QListWidget, sem transferir posse.
 
 ### 12. Por que o Qt proibe duas bases QObject?
-
+Porque um QObject representa uma identidade única na árvore de objetos do Qt, com nome, pai, lista de filhos e conexões, e não apenas dados compartilháveis. Se DoisPais herdasse de QWidget e QLabel, teria duas cópias de QObject, e não haveria resposta única sobre quem é o pai ou quais conexões valem para um objeto que deveria ser um só. A herança virtual juntaria as cópias, mas as duas classes passariam a disputar o mesmo nome, pai e conexões, embora cada uma tenha sido feita para ser um objeto inteiro por si.
 ## Uso de IA
 
 Claude (Anthropic) e Gemini (Google): utilizados para tirar duvidas de sintaxe do Qt 6/CMake, auxilio para escrever algumas partes do codigo, instalar coisas e revisar o codigo escrito. Erros identificiados: "Qt" em um comentario do nucleo e Makefile gerando um so executavel por padrao (corrigidos).
