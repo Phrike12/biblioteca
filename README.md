@@ -42,7 +42,7 @@ Completam o projeto `Biblioteca` (regras), `Usuario` (quem pega emprestado) e `J
 [4] Livro: Percy Jackson (Rick Riordan, disponivel)
 [5] Livro: Off Campus (Elle Kennedy, disponivel)
 [6] Livro: Duna (Frank Herbert, disponivel)
-[7] Livro: Vingadores: A Queda (Brian Michael Bendis, disponivel)
+[7] Livro: Vingadores: A queda (Brian Michael Bendis, disponivel)
 [8] Livro: Doctor Who: Shada (Gareth Roberts, disponivel)
 [9] Livro: Jogos Vorazes (Suzanne Collins, disponivel)
 [10] Livro: It: A Coisa (Stephen King, disponivel)

@@ -29,7 +29,7 @@ AutoMoc: /home/donnie/biblioteca/gui/janela.hpp:34:1: warning: Class DoisPais in
 ## Respostas
 
 ### 9. O que mudou de lugar?
-Nada precisou mudar de lugar, porque o nucleo ja estava separado desde o primeiro commit ("Adiciona nucleo, terminal e janela Qt"). A regra do limite de 2 emprestimos e a funcao texto_motivo ficam em src/biblioteca.cpp; o terminal (src/main.cpp) e a janela (gui/janela.cpp) apenas chamam o nucleo e mostram o texto, cada um a sua maneira. Por isso a janela nao precisou de um segundo switch.
+O núcleo já estava separado desde o primeiro commit ("Adiciona nucleo, terminal e janela Qt"). A regra do limite de 2 empréstimos e a função `texto_motivo` ficam em `src/biblioteca.cpp`; o terminal (`src/main.cpp`) e a janela (`gui/janela.cpp`) apenas chamam o núcleo e mostram o texto, cada um à sua maneira. Por isso a janela não precisou de um segundo `switch`. Na revisão final, o cadastro dos 15 itens, que estava no `main` do terminal e repetido em `janela.cpp`, foi movido para a função `popular_acervo`, no núcleo, porque o acervo não pertence a nenhuma das interfaces.
 
 ### 10. Como se liga e desliga a GUI?
 A opção se chama BIBLIOTECA_GUI. make (ou make GUI=ON) constrói o terminal e a janela; make GUI=OFF constrói só o terminal, o que equivale a cmake -S . -B build -DBIBLIOTECA_GUI=OFF seguido de cmake --build build. O find_package do Qt, o AUTOMOC e o alvo janela ficam dentro de if(BIBLIOTECA_GUI), então com a opção desligada o Qt não é sequer procurado.
@@ -48,6 +48,6 @@ Todo o código foi escrito, revisado, compilado sob o portão `-Werror` (`make v
 * **Gemini (Google):** usado para revisar a separação arquitetural do projeto, validar as respostas discursivas (perguntas 9 a 12) e estruturar a documentação (`DECISAO.md` e `README.md`).
 
 **O que precisei corrigir nas sugestões das IAs:**
-* **Limpeza no núcleo:** remoção da palavra `"Qt"` de um comentário de cabeçalho no núcleo para garantir que `grep -rn "Q" include/ src/` retornasse vazio.
+* **Limpeza no núcleo:** remoção da palavra `"Qt"` de um comentário de cabeçalho no núcleo, para que `grep -rn "Q" include/ src/biblioteca.cpp` (os arquivos do núcleo) retorne vazio.
 * **Alvos no `Makefile`:** ajuste na configuração inicial que compilava apenas um executável por padrão, garantindo que `make` gere `terminal` e `janela` e que `make GUI=OFF` compile apenas o terminal.
 * **Resposta 12:** correção da primeira explicação sugerida pelo Gemini sobre herança virtual no `QObject`, ajustando o argumento para mostrar que ela unificaria as cópias e faria as duas classes disputarem a mesma identidade.

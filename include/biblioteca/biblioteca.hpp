@@ -16,3 +16,6 @@ private:
     ItemAcervo& buscar(int codigo);
     Colecao<ItemAcervo> acervo_;
 };
+
+// Acervo inicial, usado pelos dois front-ends.
+void popular_acervo(Biblioteca& bib);
